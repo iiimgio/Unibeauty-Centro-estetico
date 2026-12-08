@@ -2,6 +2,9 @@ export const SITE_CONFIG = {
   brandName: "Unibeauty",
   legalName: "Unibeauty Srl",
   vatNumber: "04016111207",
+  registeredOffice: "Via Mascarella 79/D, Bologna (BO)",
+  privacyEmail: "michele_cipriani@hotmail.it",
+  legalLastUpdated: "Dicembre 2026",
   foundedYear: 2017,
   founderName: "Anastasia",
   cities: ["Bologna", "Ferrara"] as const,
@@ -18,8 +21,12 @@ export const SITE_CONFIG = {
     careers: "https://www.unibeautyestetica.it/lavora-con-noi",
     instagram: "https://www.instagram.com/unibeautyy/",
     facebook: "https://www.facebook.com/unibeautyM",
-    privacyPolicy: "https://www.iubenda.com/privacy-policy/82071518",
-    cookiePolicy: "https://www.iubenda.com/privacy-policy/82071518/cookie-policy",
+    privacyPolicy: "/privacy-policy",
+    cookiePolicy: "/cookie-policy",
+    legalNotice: "/note-legali",
+    officialIubendaPrivacy: "https://www.iubenda.com/privacy-policy/82071518",
+    officialIubendaCookie:
+      "https://www.iubenda.com/privacy-policy/82071518/cookie-policy",
   },
   logo: {
     src: "/logo/unibeauty-logo.png",
@@ -30,10 +37,10 @@ export const SITE_CONFIG = {
 } as const;
 
 export const NAV_ITEMS = [
-  { label: "Servizi", href: "#servizi" },
-  { label: "Chi siamo", href: "#chi-siamo" },
-  { label: "Le nostre sedi", href: "#sedi" },
-  { label: "Contatti", href: "#contatti" },
+  { label: "Servizi", href: "/#servizi" },
+  { label: "Chi siamo", href: "/#chi-siamo" },
+  { label: "Le nostre sedi", href: "/#sedi" },
+  { label: "Contatti", href: "/#contatti" },
 ] as const;
 
 export interface HighlightPrice {

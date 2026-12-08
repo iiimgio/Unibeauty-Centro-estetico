@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { CookiePreferencesButton } from "@/components/CookiePreferencesButton";
 import { SALON_LOCATIONS } from "@/data/locations";
 import { NAV_ITEMS, SITE_CONFIG } from "@/data/site";
 
@@ -17,7 +18,7 @@ export function Footer() {
           {/* Brand Column */}
           <div className="space-y-6 lg:col-span-4">
             <Link
-              href="#top"
+              href="/#top"
               className="inline-flex items-center gap-3"
               aria-label="Unibeauty — Torna all'inizio"
             >
@@ -88,12 +89,12 @@ export function Footer() {
             <ul className="space-y-3 text-sm text-[#564D4A]">
               {NAV_ITEMS.map((item) => (
                 <li key={item.href}>
-                  <a
+                  <Link
                     href={item.href}
                     className="inline-block py-0.5 transition-colors hover:text-[#743C4C]"
                   >
                     {item.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
               <li>
@@ -150,14 +151,15 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Bottom Legal Bar */}
-        <div className="flex flex-col items-start justify-between gap-4 border-t border-[#DCCBC5] pt-8 text-xs text-[#564D4A] sm:flex-row sm:items-center">
-          <p>
-            © {currentYear} {SITE_CONFIG.legalName} · P.I.{" "}
-            {SITE_CONFIG.vatNumber} · Tutti i diritti riservati.
+        {/* Bottom Legal Bar (Art. 2250 c.c., D.P.R. 633/1972 art. 35, GDPR & Garante Cookie) */}
+        <div className="flex flex-col items-start justify-between gap-4 border-t border-[#DCCBC5] pt-8 text-xs text-[#564D4A] lg:flex-row lg:items-center">
+          <p className="leading-relaxed">
+            © {currentYear} {SITE_CONFIG.legalName} · Sede legale:{" "}
+            {SITE_CONFIG.registeredOffice} · P.I. {SITE_CONFIG.vatNumber} ·
+            Tutti i diritti riservati.
           </p>
 
-          <div className="flex flex-wrap items-center gap-6">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <a
               href={SITE_CONFIG.links.careers}
               target="_blank"
@@ -166,22 +168,28 @@ export function Footer() {
             >
               Lavora con noi
             </a>
-            <a
+            <Link
               href={SITE_CONFIG.links.privacyPolicy}
-              target="_blank"
-              rel="noopener noreferrer"
               className="transition-colors hover:text-[#743C4C]"
             >
               Privacy Policy
-            </a>
-            <a
+            </Link>
+            <Link
               href={SITE_CONFIG.links.cookiePolicy}
-              target="_blank"
-              rel="noopener noreferrer"
               className="transition-colors hover:text-[#743C4C]"
             >
               Cookie Policy
-            </a>
+            </Link>
+            <Link
+              href={SITE_CONFIG.links.legalNotice}
+              className="transition-colors hover:text-[#743C4C]"
+            >
+              Note Legali
+            </Link>
+            <CookiePreferencesButton
+              label="Preferenze cookie"
+              className="cursor-pointer underline decoration-[#DCCBC5] underline-offset-4 transition-colors hover:text-[#743C4C]"
+            />
           </div>
         </div>
       </div>

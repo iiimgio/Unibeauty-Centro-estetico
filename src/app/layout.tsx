@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
+import { CookieConsentProvider } from "@/components/CookieConsentProvider";
 import { MotionProvider } from "@/components/MotionProvider";
 import { StructuredData } from "@/components/StructuredData";
 import { SITE_CONFIG } from "@/data/site";
@@ -85,7 +86,9 @@ export default function RootLayout({
           Salta al contenuto principale
         </a>
         <StructuredData />
-        <MotionProvider>{children}</MotionProvider>
+        <MotionProvider>
+          <CookieConsentProvider>{children}</CookieConsentProvider>
+        </MotionProvider>
       </body>
     </html>
   );
